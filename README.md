@@ -29,6 +29,26 @@ Sistema web responsivo feito para o Grupo 3RN controlar seus ativos de TI: cadas
 | 🔐 **Permissões** | Perfis de acesso com Row Level Security |
 | 🧾 **Auditoria** | Logs de ações e exclusão lógica |
 
+## Como funciona, na prática
+
+1. **Entrou um equipamento.** O time de TI cadastra pelo celular, lendo o código de barras com a câmera, ou importa vários de uma vez por CSV.
+2. **Ele ganha um lugar.** O item é vinculado a uma localização, setor e time. Cada localização pode ter seu QR Code.
+3. **Foi entregue a alguém.** O sistema monta o termo de responsabilidade com os dados do colaborador e a lista de equipamentos, com patrimônio e número de série.
+4. **A pessoa assina.** Uma Edge Function envia o termo para a ZapSign. A assinatura é feita na tela, com selfie para validação.
+5. **O sistema fica sabendo.** O webhook da ZapSign atualiza o status do termo.
+6. **Precisa prestar contas?** É só exportar o inventário em PDF ou CSV e conferir os logs.
+
+## Telas
+
+| Tela | Para que serve |
+|:--|:--|
+| Dashboard | Visão geral do inventário |
+| Itens | Busca, filtros, cadastro e importação |
+| Termos | Termos de responsabilidade e status da assinatura |
+| Usuários | Contas e perfis de acesso |
+| Logs | Quem fez o quê |
+| Configurações | Categorias, marcas e localizações |
+
 ## Arquitetura
 
 ```mermaid
